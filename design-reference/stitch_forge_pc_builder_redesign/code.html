@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PCBuilderPro | Select CPU</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#343439",
+                        "surface-container-highest": "#343439",
+                        "primary-fixed-dim": "#2ae500",
+                        "on-surface": "#e3e2e8",
+                        "surface-container-lowest": "#0d0e12",
+                        "primary-container": "#39ff14",
+                        "surface": "#121317",
+                        "on-primary-fixed": "#022100",
+                        "surface-container-low": "#1a1b20",
+                        "on-surface-variant": "#baccb0",
+                        "tertiary": "#fff8f7",
+                        "on-secondary-fixed-variant": "#00504b",
+                        "tertiary-container": "#ffd3ce",
+                        "error-container": "#93000a",
+                        "secondary-container": "#00c5bb",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#00201e",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#2c1513",
+                        "on-primary": "#053900",
+                        "primary-fixed": "#79ff5b",
+                        "surface-tint": "#2ae500",
+                        "surface-bright": "#38393e",
+                        "outline": "#85967c",
+                        "on-background": "#e3e2e8",
+                        "on-tertiary": "#442927",
+                        "tertiary-fixed-dim": "#e7bdb8",
+                        "background": "#121317",
+                        "secondary-fixed-dim": "#3cdcd1",
+                        "surface-container": "#1f1f24",
+                        "on-secondary": "#003734",
+                        "on-tertiary-container": "#7a5955",
+                        "secondary": "#44e2d7",
+                        "on-tertiary-fixed-variant": "#5d3f3c",
+                        "inverse-surface": "#e3e2e8",
+                        "surface-container-high": "#292a2e",
+                        "tertiary-fixed": "#ffdad6",
+                        "inverse-on-surface": "#2f3035",
+                        "surface-dim": "#121317",
+                        "on-secondary-container": "#004c48",
+                        "inverse-primary": "#106e00",
+                        "primary": "#efffe3",
+                        "on-primary-fixed-variant": "#095300",
+                        "outline-variant": "#3c4b35",
+                        "secondary-fixed": "#62f9ee",
+                        "on-primary-container": "#107100",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "grid-margin": "2rem",
+                        "gutter": "1.5rem",
+                        "stack-md": "1rem",
+                        "section-gap": "4rem",
+                        "stack-sm": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "price-display": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "technical-sm": ["JetBrains Mono"],
+                        "technical-xs": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "price-display": ["20px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "technical-sm": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "technical-xs": ["12px", {"lineHeight": "1.2", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #121317;
+            background-image: radial-gradient(rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .glass-panel {
+            background: rgba(31, 31, 36, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(60, 75, 53, 0.3);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(42, 229, 0, 0.3);
+        }
+        .neon-text-glow {
+            text-shadow: 0 0 8px rgba(42, 229, 0, 0.5);
+        }
+        .stepper-line {
+            height: 1px;
+            background: rgba(60, 75, 53, 0.3);
+            flex-grow: 1;
+            margin: 0 12px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<div class="flex justify-between items-center w-full px-grid-margin py-4 max-w-[1440px] mx-auto">
+<div class="text-headline-md font-headline-md font-black tracking-tighter text-on-surface">
+                PCBuilderPro<span class="text-primary-fixed-dim">.</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary-fixed-dim font-bold border-b-2 border-primary-fixed-dim pb-1 font-body-md text-body-md" href="#">Build Guide</a>
+<a class="text-on-surface-variant hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#">Compatibility</a>
+<a class="text-on-surface-variant hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#">Community</a>
+<a class="text-on-surface-variant hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#">Marketplace</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high/50 p-2 rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high/50 p-2 rounded-full transition-all">person</button>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 font-bold rounded-lg hover:scale-95 active:scale-90 transition-transform">Save Build</button>
+</div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-grid-margin py-8 grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Content Area -->
+<div class="md:col-span-9 space-y-section-gap">
+<!-- Horizontal Stepper -->
+<section class="flex items-center justify-between overflow-x-auto pb-4 scrollbar-hide">
+<div class="flex items-center shrink-0">
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full border-2 border-primary-fixed-dim flex items-center justify-center text-primary-fixed-dim font-bold neon-glow">1</div>
+<span class="font-technical-sm text-technical-sm text-primary-fixed-dim neon-text-glow">CPU</span>
+</div>
+<div class="stepper-line w-12 lg:w-20"></div>
+</div>
+<div class="flex items-center shrink-0">
+<div class="flex flex-col items-center gap-2 opacity-40">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center text-on-surface-variant font-bold">2</div>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">Motherboard</span>
+</div>
+<div class="stepper-line w-12 lg:w-20"></div>
+</div>
+<div class="flex items-center shrink-0">
+<div class="flex flex-col items-center gap-2 opacity-40">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center text-on-surface-variant font-bold">3</div>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">RAM</span>
+</div>
+<div class="stepper-line w-12 lg:w-20"></div>
+</div>
+<div class="flex items-center shrink-0">
+<div class="flex flex-col items-center gap-2 opacity-40">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center text-on-surface-variant font-bold">4</div>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">GPU</span>
+</div>
+<div class="stepper-line w-12 lg:w-20"></div>
+</div>
+<div class="flex items-center shrink-0">
+<div class="flex flex-col items-center gap-2 opacity-40">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center text-on-surface-variant font-bold">5</div>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">Storage</span>
+</div>
+<div class="stepper-line w-12 lg:w-20"></div>
+</div>
+<div class="flex items-center shrink-0">
+<div class="flex flex-col items-center gap-2 opacity-40">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center text-on-surface-variant font-bold">6</div>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">PSU</span>
+</div>
+<div class="stepper-line w-12 lg:w-20"></div>
+</div>
+<div class="flex items-center shrink-0">
+<div class="flex flex-col items-center gap-2 opacity-40">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center text-on-surface-variant font-bold">7</div>
+<span class="font-technical-sm text-technical-sm text-on-surface-variant">Case</span>
+</div>
+</div>
+</section>
+<!-- Page Heading -->
+<div>
+<h1 class="font-headline-lg text-headline-lg">Select <span class="text-primary-fixed-dim">CPU</span></h1>
+<p class="text-on-surface-variant font-body-md text-body-md mt-2">Choose the heart of your system. Compatibility is automatically verified.</p>
+</div>
+<!-- CPU Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- CPU Card 1 -->
+<div class="glass-panel p-6 flex flex-col group hover:border-primary-fixed-dim transition-all duration-300">
+<div class="relative w-full aspect-square mb-4 bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A professional close-up of an AMD Ryzen 9 7950X processor sitting on its retail packaging. The lighting is cinematic with deep shadows and vibrant neon green highlights reflecting off the metallic surface. The background features a tech-focused dark obsidian aesthetic with subtle circuit board patterns, emphasizing premium hardware design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJlpwNQJ4pyjhlkZTCbwMyVMzLh31VDfMLS4s-_RCRDCLFHJi5eJBy68EWOOLA6aEunAkmejl2R69oBDa4hwBVxxFWqLzFEEiGsvT38BXZkVo-p-m_O29M53GcDg6INnG6lJ8R2aAEVvyCzlDum5pX3pPbRDgpvkkoCGSUSsBEaMdFgl2KChjsEF_GLGXRXqt3c82xAuvW145f2rKmu-wXUoaBS7mqRORCiWSlsAOq3MR-Pp6bwgHzEVUet2SCgoDSog0is_BJ2nM"/>
+<div class="absolute top-3 right-3 bg-primary-container text-on-primary-container px-2 py-1 rounded-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-technical-xs text-technical-xs font-bold uppercase tracking-wider">Compatible</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md mb-1">AMD Ryzen 9 7950X</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">16 CORES / 32 THREADS</span>
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">AM5 SOCKET</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md line-clamp-2 mb-6">Flagship performance for extreme multitasking and content creation.</p>
+</div>
+<div class="flex justify-between items-end mt-auto">
+<div class="flex flex-col">
+<span class="text-primary-fixed-dim font-price-display text-price-display neon-text-glow">$699.00</span>
+<span class="font-technical-xs text-technical-xs text-on-surface-variant opacity-60">170W TDP</span>
+</div>
+<button class="bg-primary-container text-on-primary-container font-bold px-4 py-2 hover:bg-primary-fixed-dim transition-colors">ADD TO BUILD</button>
+</div>
+</div>
+<!-- CPU Card 2 -->
+<div class="glass-panel p-6 flex flex-col group hover:border-primary-fixed-dim transition-all duration-300">
+<div class="relative w-full aspect-square mb-4 bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A high-tech studio product shot of an Intel Core i9-14900K CPU resting on a dark, reflective glass surface. The atmosphere is professional and sophisticated, with a dark-mode-first aesthetic and sharp geometric shadows. Neon green accents provide a high-contrast pop against the brushed metal of the processor. The lighting is focused and dramatic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEIny7AEPM7mdu9ltac4AM7EsEuuYsLwJn0SEk6AU8TWaT8JqhP-vKvY9gW884PsR0r9hBjMNndf6K0XiSxKufW3qrUWovtIZ89Zk0tNCK0NVlKve4KcPhvLP8hhOpr0SROhXhYRWsj129i1KYZ2haqsywt4puuW4tXSGx3B_5hiYId8lI7Cw_7NPDwN2HtBkPg_6sbhh5bywg6PkLzjL3AMu-sBNX_XWOwp-nlQurrk0XReIpPGvS8qsoo6KUAXrNP6o1doEWu30"/>
+<div class="absolute top-3 right-3 bg-primary-container text-on-primary-container px-2 py-1 rounded-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-technical-xs text-technical-xs font-bold uppercase tracking-wider">Compatible</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md mb-1">Intel Core i9-14900K</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">24 CORES / 32 THREADS</span>
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">LGA 1700</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md line-clamp-2 mb-6">Unrivaled single-core speeds for peak gaming and productivity performance.</p>
+</div>
+<div class="flex justify-between items-end mt-auto">
+<div class="flex flex-col">
+<span class="text-primary-fixed-dim font-price-display text-price-display neon-text-glow">$589.00</span>
+<span class="font-technical-xs text-technical-xs text-on-surface-variant opacity-60">125W TDP</span>
+</div>
+<button class="bg-primary-container text-on-primary-container font-bold px-4 py-2 hover:bg-primary-fixed-dim transition-colors">ADD TO BUILD</button>
+</div>
+</div>
+<!-- CPU Card 3 -->
+<div class="glass-panel p-6 flex flex-col group hover:border-primary-fixed-dim transition-all duration-300">
+<div class="relative w-full aspect-square mb-4 bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A futuristic product rendering of an AMD Ryzen 7 7800X3D CPU. The chip is showcased with its heat spreader gleaming under a cool green neon light source. The background is a dark, technical void with subtle grid patterns. The image conveys performance, precision engineering, and high-end gaming hardware aesthetics consistent with a premium PC building brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDekxqDOxeUPQCKj6SX1Tlcrk4U9UiCyl_H2h053h_AbBL8kAhlnwgPujNlToCM8nwrH1DOlIOEHpxqdcgeKcPKodp3M8stikJam00h5x8OPRQEAuzetad7pJibpfFFFP3yQh6P3z_Ey7Rmqf8LJKG-mYX_0hgvHmdqlnsxj3NwFFdlzFLdji-PtpPsMHvjO1qsasK74-yAtbc_ltJ0S8PYq-iJUAopGaEPzjPayewDhDrwRA6zQP26TzGJdjwyhYAUwZ2kOjYC6e0"/>
+<div class="absolute top-3 right-3 bg-primary-container text-on-primary-container px-2 py-1 rounded-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-technical-xs text-technical-xs font-bold uppercase tracking-wider">Compatible</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md mb-1">AMD Ryzen 7 7800X3D</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">8 CORES / 16 THREADS</span>
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">AM5 SOCKET</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md line-clamp-2 mb-6">The definitive gaming CPU with 3D V-Cache technology.</p>
+</div>
+<div class="flex justify-between items-end mt-auto">
+<div class="flex flex-col">
+<span class="text-primary-fixed-dim font-price-display text-price-display neon-text-glow">$449.00</span>
+<span class="font-technical-xs text-technical-xs text-on-surface-variant opacity-60">120W TDP</span>
+</div>
+<button class="bg-primary-container text-on-primary-container font-bold px-4 py-2 hover:bg-primary-fixed-dim transition-colors">ADD TO BUILD</button>
+</div>
+</div>
+<!-- CPU Card 4 -->
+<div class="glass-panel p-6 flex flex-col group hover:border-primary-fixed-dim transition-all duration-300">
+<div class="relative w-full aspect-square mb-4 bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A detailed macro photograph of an Intel Core i7-13700K processor. The light catches the gold pins and etched text on the heat spreader. The image is styled with a cyber-technical vibe, using deep obsidian tones and vibrant neon green accent lighting. The mood is high-performance and professional, highlighting the complex beauty of modern computer components." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCrVNuJSuCyucn4F6_sCBfv0Z5T8IfYpiTzLXVz9mZP7gxbdJR2T67ZvpO60C8wKgPOgRxVB4BD7LoEJbfc-t6CKlqSXz-Rgx-cy8fnA4fAZJCH02_a9Hy3hdWZChb7FdtISNzLiuY_x7Qk0RYdP_ex77181RWgBiEC1ls-fqFL28-NI2oxsaRVM0ihmuLJ1Mr-ZLyppUpxmziDCdJgHPI21rSDi66P9TeiPXiaWw6Yl6evXZSKhpWziAgWc3IpPMyXdgA7M1rzLM"/>
+<div class="absolute top-3 right-3 bg-primary-container text-on-primary-container px-2 py-1 rounded-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-technical-xs text-technical-xs font-bold uppercase tracking-wider">Compatible</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md mb-1">Intel Core i7-13700K</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">16 CORES / 24 THREADS</span>
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">LGA 1700</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md line-clamp-2 mb-6">Powerhouse performance for demanding workflows and 4K gaming.</p>
+</div>
+<div class="flex justify-between items-end mt-auto">
+<div class="flex flex-col">
+<span class="text-primary-fixed-dim font-price-display text-price-display neon-text-glow">$409.00</span>
+<span class="font-technical-xs text-technical-xs text-on-surface-variant opacity-60">125W TDP</span>
+</div>
+<button class="bg-primary-container text-on-primary-container font-bold px-4 py-2 hover:bg-primary-fixed-dim transition-colors">ADD TO BUILD</button>
+</div>
+</div>
+<!-- CPU Card 5 -->
+<div class="glass-panel p-6 flex flex-col group hover:border-primary-fixed-dim transition-all duration-300">
+<div class="relative w-full aspect-square mb-4 bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A cinematic product shot of an AMD Ryzen 5 7600X CPU. The processor is presented on a minimalist tech pedestal against a dark, foggy background. Neon green light spills across the scene, creating sharp highlights and deep, velvety shadows. The visual style is premium and modern, reflecting a high-end PC hardware boutique aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDwtw7KsDRQ_5O_pDns29ZUE0jmqWigyBwP1hzep4bXtQtQoIKahg_eqXvSU-gC5ULHeVFf2TMZeSy4ZLvUTop2_dZysytRs5NlCgkPjURCz_nOkA9EeT--I4hCOFL7aNEAANtgR_4KJZz6lpBEMNQ6-9INJvEeOGdSc_AR2ipdN9OVRAAxfsTgK61_aAIDQ1uaWIBQNHwmRP7OIsYD6QrlUruwC4V3swx1KPPMYVe5zHVfObTb5xkp-N3XilhVXK4hDOyhe5esyo"/>
+<div class="absolute top-3 right-3 bg-primary-container text-on-primary-container px-2 py-1 rounded-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-technical-xs text-technical-xs font-bold uppercase tracking-wider">Compatible</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md mb-1">AMD Ryzen 5 7600X</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">6 CORES / 12 THREADS</span>
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">AM5 SOCKET</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md line-clamp-2 mb-6">Exceptional value and high performance for mainstream gaming builds.</p>
+</div>
+<div class="flex justify-between items-end mt-auto">
+<div class="flex flex-col">
+<span class="text-primary-fixed-dim font-price-display text-price-display neon-text-glow">$249.00</span>
+<span class="font-technical-xs text-technical-xs text-on-surface-variant opacity-60">105W TDP</span>
+</div>
+<button class="bg-primary-container text-on-primary-container font-bold px-4 py-2 hover:bg-primary-fixed-dim transition-colors">ADD TO BUILD</button>
+</div>
+</div>
+<!-- CPU Card 6 -->
+<div class="glass-panel p-6 flex flex-col group hover:border-primary-fixed-dim transition-all duration-300">
+<div class="relative w-full aspect-square mb-4 bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A clean, industrial-style studio photo of an Intel Core i5-13600K processor. The CPU is centered and crisp, with a subtle blue and green neon glow illuminating its metallic surface. The background is a textured, deep obsidian surface reminiscent of a high-end circuit board. The lighting emphasizes technical precision and the premium nature of the component." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB4mtWEASgHWTINB7Fq32rN2QEUQyIfXvjmoS4-NwOC5hR5Z-TtectqnhwF9KTNLmQTTF5fOFEBQg_F8ctQzliDbWNDQDd92ASeh_6TyAmDsFUO6HHzTQ7nha7cjAwl-sEjHdys5BxD-FNoWhJQfiZDr-6Rb0qEwzYhm-zN2RZnvoIcJyNKqdPxpcyGvu0dxTBH6QhsHCdfVWUE9pBFJm98qWN0Mg_Q6PkeK-mT5LcK6AuTybyPymmFW0ELxk7pmVD__W6lcF0EDo"/>
+<div class="absolute top-3 right-3 bg-primary-container text-on-primary-container px-2 py-1 rounded-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-technical-xs text-technical-xs font-bold uppercase tracking-wider">Compatible</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md mb-1">Intel Core i5-13600K</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">14 CORES / 20 THREADS</span>
+<span class="bg-surface-variant px-2 py-0.5 font-technical-xs text-technical-xs text-on-surface-variant">LGA 1700</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md line-clamp-2 mb-6">The sweet spot for performance gaming and modern desktop tasks.</p>
+</div>
+<div class="flex justify-between items-end mt-auto">
+<div class="flex flex-col">
+<span class="text-primary-fixed-dim font-price-display text-price-display neon-text-glow">$319.00</span>
+<span class="font-technical-xs text-technical-xs text-on-surface-variant opacity-60">125W TDP</span>
+</div>
+<button class="bg-primary-container text-on-primary-container font-bold px-4 py-2 hover:bg-primary-fixed-dim transition-colors">ADD TO BUILD</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar (Build Summary) -->
+<aside class="md:col-span-3">
+<div class="sticky top-24 space-y-gutter">
+<div class="glass-panel p-8 flex flex-col h-full border-l border-outline-variant/20 py-8 space-y-6">
+<div class="border-b border-outline-variant/30 pb-4">
+<h2 class="font-headline-md text-headline-md text-primary-fixed-dim neon-text-glow">Your Build</h2>
+<p class="text-on-surface-variant font-technical-sm text-technical-sm">Current configuration summary</p>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-technical-sm text-technical-sm uppercase">CPU</span>
+<span class="font-technical-sm text-technical-sm text-error">Not selected</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-technical-sm text-technical-sm uppercase">Motherboard</span>
+<span class="text-xs opacity-40">--</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-technical-sm text-technical-sm uppercase">RAM</span>
+<span class="text-xs opacity-40">--</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-technical-sm text-technical-sm uppercase">GPU</span>
+<span class="text-xs opacity-40">--</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-technical-sm text-technical-sm uppercase">Storage</span>
+<span class="text-xs opacity-40">--</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-technical-sm text-technical-sm uppercase">PSU</span>
+<span class="text-xs opacity-40">--</span>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant/30 space-y-4">
+<div>
+<div class="flex justify-between items-end mb-2">
+<span class="font-technical-sm text-technical-sm uppercase text-on-surface-variant">Est. Wattage</span>
+<span class="font-price-display text-price-display">0W</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-0 h-full bg-primary-fixed-dim transition-all duration-500"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-end">
+<span class="font-technical-sm text-technical-sm uppercase text-on-surface-variant">Total Cost</span>
+<span class="text-primary-fixed-dim font-headline-md text-headline-md neon-text-glow">$0.00</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-bold py-4 rounded-lg hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-primary-container/20">
+                        Checkout Build
+                    </button>
+<div class="flex flex-col gap-4 mt-8">
+<a class="text-on-surface-variant hover:bg-surface-variant/50 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-technical-sm text-technical-sm">Support</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-technical-sm text-technical-sm">Settings</span>
+</a>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<footer class="max-w-[1440px] mx-auto px-grid-margin py-12 mt-12 border-t border-outline-variant/30 text-center">
+<div class="flex flex-col items-center gap-4">
+<div class="text-headline-md font-headline-md font-black tracking-tighter text-on-surface/40">
+                PCBuilderPro<span class="text-primary-fixed-dim/40">.</span>
+</div>
+<p class="text-on-surface-variant/60 font-technical-xs text-technical-xs">Precision engineered for the elite PC builder community. © 2024</p>
+</div>
+</footer>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        // Add a pulsing effect to compatible badges occasionally
+        setInterval(() => {
+            document.querySelectorAll('.neon-glow').forEach(el => {
+                el.style.boxShadow = '0 0 25px rgba(42, 229, 0, 0.5)';
+                setTimeout(() => {
+                    el.style.boxShadow = '0 0 15px rgba(42, 229, 0, 0.3)';
+                }, 1000);
+            });
+        }, 3000);
+    </script>
+</body></html>
